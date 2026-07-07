@@ -1,7 +1,7 @@
-import subprocess
+import sys
 import re
 
-text = subprocess.check_output(['pbpaste'], text=True)
+text = sys.stdin.read()
 text = re.sub(r'\?key=\w+', '', text)
 
 lines = text.splitlines()

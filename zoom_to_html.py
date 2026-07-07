@@ -1,8 +1,8 @@
-import subprocess
+import sys
 import re
 
-# Read the Zoom chat log from the clipboard
-text = subprocess.check_output(['pbpaste'], text=True)
+# Read the Zoom chat log from stdin
+text = sys.stdin.read()
 # Remove query parameters like ?key=... (if any)
 text = re.sub(r'\?key=\w+', '', text)
 
